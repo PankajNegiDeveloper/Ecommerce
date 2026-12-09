@@ -8,18 +8,15 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
-import java.math.BigDecimal;
-import java.time.Instant;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
-@Entity(name = "PurchaseOrder")
+@Entity
 @Table(name = "ORDERS")
 @Getter
 @Setter
@@ -27,47 +24,49 @@ public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "Order_id")
-    private Long orderId;
+    @Column(name = "order_id")
+    private Integer orderId;
 
-    @Column(name = "Order_track_no")
-    private String orderTrackNo;
+    @Column(name = "order_tracking_num", length = 255)
+    private String orderTrackingNum;
 
-    @Column(name = "Order_total_price", precision = 19, scale = 2)
-    private BigDecimal orderTotalPrice;
-
-    @Column(name = "Total_quantity")
+    @Column(name = "total_quantity")
     private Integer totalQuantity;
 
-    @Column(name = "Order_status")
+    @Column(name = "total_price")
+    private Double totalPrice;
+
+    @Column(name = "order_status", length = 50)
     private String orderStatus;
 
-    @Column(name = "RAZORPAY_Order_id")
-    private String razorpayOrderId;
-
-    @Column(name = "RAZORPAY_payment_id")
-    private String razorpayPaymentId;
-
-    @Column(name = "DELIVERY_date")
+    @Column(name = "delivery_date")
     private LocalDate deliveryDate;
 
-    @Column(name = "Delivery_status")
-    private String deliveryStatus;
+    @Column(name = "delivery_otp")
+    private String deliveryOtp;
 
-    @Column(name = "CREATED_AT")
-    private Instant createdAt;
+    @Column(name = "payment_status", length = 50)
+    private String paymentStatus;
 
-    @Column(name = "Updated_at")
-    private Instant updatedAt;
+    @Column(name = "razorpay_order_id", length = 255)
+    private String razorpayOrderId;
+
+    @Column(name = "razorpay_payment_id", length = 255)
+    private String razorpayPaymentId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "User_ID", nullable = false)
+    @JoinColumn(name = "user_id")
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "ADDR_ID", nullable = false)
+    @JoinColumn(name = "address_id", nullable = false)
     private ShippingAddress shippingAddress;
 
-    @OneToMany(mappedBy = "order")
-    private List<OrderItem> items = new ArrayList<>();
+    @Column(name = "created_date")
+    @CreationTimestamp
+    private LocalDate createdDate;
+
+    @Column(name = "updated_date")
+    @UpdateTimestamp
+    private LocalDate updatedDate;
 }

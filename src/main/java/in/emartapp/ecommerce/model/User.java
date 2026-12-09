@@ -1,56 +1,60 @@
 package in.emartapp.ecommerce.model;
 
+import java.time.LocalDate;
+import java.util.Set;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.CascadeType;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
-@Table(name = "USERS")
-@Getter
 @Setter
+@Getter
+@Table(name = "USER_DTLS")
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "USER_ID")
-    private Long userId;
+    @Column(name = "user_id")
+    private Integer userId;
 
-    @Column(name = "NAME")
+    @Column(name = "user_name", length = 100)
     private String name;
 
-    @Column(name = "EMAIL")
+    @Column(name = "user_email", length = 100)
     private String email;
 
-    @Column(name = "PWD")
-    private String passwordHash;
+    @Column(name = "user_pwd", length = 100)
+    private String pwd;
 
-    @Column(name = "PWD_Updated")
-    private Instant passwordUpdatedAt;
+    @Column(name = "user_phno")
+    private Long phno;
 
-    @Column(name = "Phone")
-    private String phone;
+    @Column(name = "user_pwd_updated")
+    private String pwdUpdated;
 
-    @Column(name = "CREATED_AT")
-    private Instant createdAt;
+    @Column(name = "user_active_sw")
+    private String activeSw;
 
-    @Column(name = "Updated_at")
-    private Instant updatedAt;
+    @CreationTimestamp
+    private LocalDate createdDate;
 
-    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
-    private UserRole userRole;
+    @UpdateTimestamp
+    private LocalDate updatedDate;
 
-    @OneToMany(mappedBy = "user")
-    private List<ShippingAddress> shippingAddresses = new ArrayList<>();
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinTable(name = "USER_ROLES", joinColumns = @JoinColumn(name = "user_id", referencedColumnName = "user_id"), inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "role_id"))
+    private Set<Role> roles;
 }

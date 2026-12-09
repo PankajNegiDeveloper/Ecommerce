@@ -11,8 +11,10 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
-import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "PRODUCT")
@@ -22,28 +24,45 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "Product_id")
+    @Column(name = "product_id")
     private Long productId;
 
-    @Column(name = "Name")
+    @Column(name = "name")
     private String name;
 
-    @Column(name = "Description")
+    @Column(name = "description")
     private String description;
 
-    @Column(name = "UNIT_PRICE", precision = 19, scale = 2)
-    private BigDecimal unitPrice;
+    @Column(name = "title")
+    private String title;
 
-    @Column(name = "UNIT_IN_Stock")
-    private Integer unitsInStock;
+    @Column(name = "unit_price")
+    private Double unitPrice;
 
-    @Column(name = "Product_image")
-    private String productImage;
+    @Column(name = "image_url")
+    private String imageUrl;
 
-    @Column(name = "Active_switch")
-    private Boolean active;
+    @Column(name = "active")
+    private String active;
+
+    @Column(name = "units_stock")
+    private Integer unitsStock;
+
+    @Column(name = "created_by")
+    private Integer createdBy;
+
+    @Column(name = "updated_by")
+    private Integer updatedBy;
+
+    @Column(name = "date_created")
+    @CreationTimestamp
+    private LocalDateTime dateCreated;
+
+    @Column(name = "last_updated")
+    @UpdateTimestamp
+    private LocalDateTime lastUpdated;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "CATEGOTY_ID", nullable = false)
+    @JoinColumn(name = "category_id", nullable = false)
     private ProductCategory category;
 }

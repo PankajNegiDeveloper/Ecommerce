@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: mymart
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/mymart_dev_db?currentSchema=mymart}
+    username: ${DB_USERNAME:postgres}
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      pool-name: MyMartHikariPool
+      minimum-idle: 2
+      maximum-pool-size: 10
+      idle-timeout: 300000
+      connection-timeout: 30000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: mymart
+
+server:
+  port: 8080

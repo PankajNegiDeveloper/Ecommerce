@@ -2,7 +2,6 @@ package in.emartapp.ecommerce.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -20,28 +19,31 @@ public class ShippingAddress {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ADDR_ID")
+    @Column(name = "address_id")
     private Long addressId;
 
-    @Column(name = "STREET")
-    private String street;
+    @Column(name = "house_num", length = 100)
+    private String houseNum;
 
-    @Column(name = "CITY")
+    @Column(name = "city", length = 100)
     private String city;
 
-    @Column(name = "State")
+    @Column(name = "state", length = 100)
     private String state;
 
-    @Column(name = "Country")
+    @Column(name = "zipcode", length = 20)
+    private String zipcode;
+
+    @Column(name = "country", length = 100)
     private String country;
 
-    @Column(name = "ZIPCODE")
-    private String zipCode;
-
-    @Column(name = "ADDR_Type")
+    @Column(name = "address_type", length = 500)
     private String addressType;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "USER_ID", nullable = false)
+    @Column(name = "active_sw")
+    private String activeSw;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
 }

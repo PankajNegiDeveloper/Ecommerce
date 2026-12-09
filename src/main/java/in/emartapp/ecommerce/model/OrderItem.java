@@ -12,32 +12,31 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.math.BigDecimal;
 
 @Entity
-@Table(name = "Order_ITEMS")
+@Table(name = "ORDERS_ITEMS")
 @Getter
 @Setter
 public class OrderItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ITEM_ID")
-    private Long itemId;
+    @Column(name = "order_item_id")
+    private Long orderItemId;
 
-    @Column(name = "ITEM_NAME")
-    private String itemName;
+    @Column(name = "image_url", length = 1000)
+    private String imageUrl;
 
-    @Column(name = "ITEM_PRICE", precision = 19, scale = 2)
-    private BigDecimal itemPrice;
+    @Column(name = "unit_price")
+    private Double unitPrice;
 
-    @Column(name = "ITEM_QUANTITY")
-    private Integer itemQuantity;
+    @Column(name = "quantity")
+    private Integer quantity;
 
-    @Column(name = "INTM_IMAGE")
-    private String itemImage;
+    @Column(name = "product_id")
+    private Integer productId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "ORDER_ID", nullable = false)
+    @JoinColumn(name = "order_id", nullable = false)
     private Order order;
 }
